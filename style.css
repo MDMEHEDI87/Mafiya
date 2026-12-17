@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #030308;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#cosmic-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #0b0718 0%,
+    #05040d 55%,
+    #020206 100%
+  );
+  overflow: hidden;
+}
+
+#nebula-canvas,
+#particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#nebula-canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+
+#particle-canvas {
+  z-index: 2;
+}
+
+.error-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 3, 8, 0.92);
+}
+
+.error-overlay.hidden {
+  display: none;
+}
+
+.error-card {
+  max-width: 320px;
+  padding: 22px 20px;
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(16, 12, 28, 0.88);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.error-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #67e8f9;
+  margin-bottom: 8px;
+}
+
+.error-message {
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(248, 250, 252, 0.8);
+}
+
+.error-message code {
+  color: #f9a8d4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
