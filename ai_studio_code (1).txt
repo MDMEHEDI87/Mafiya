@@ -1,0 +1,13 @@
+your-repo/
+├── index.html
+├── style.css
+├── girl-photo.JPEG   (অথবা assets/girl-photo.jpg)
+└── js/
+    ├── palette-engine.js
+    ├── portrait-engine.js
+    ├── galaxy-engine.js
+    ├── effects-engine.js
+    ├── particle-engine.js
+    ├── audio-engine.js
+    ├── animation-director.js
+    └── main.js
