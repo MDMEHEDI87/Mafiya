@@ -2,11 +2,15 @@
   'use strict';
 
   const IMAGE_CANDIDATES = [
-    './assets/girl-photo.jpg',
+    './girl-photo.JPEG',
+    './assets/girl-photo.JPEG',
+    './girl-photo.jpeg',
+    './assets/girl-photo.jpeg',
+    './girl-photo.JPG',
+    './assets/girl-photo.JPG',
     './girl-photo.jpg',
-    './Messenger_creation_C91731F3-B6AC-44CA-A548-18A9B65FA407_e09d62d5.jpeg',
-    './photo.jpg',
-    './photo.jpeg'
+    './assets/girl-photo.jpg',
+    './Messenger_creation_C91731F3-B6AC-44CA-A548-18A9B65FA407_e09d62d5.jpeg'
   ];
 
   const nebulaCanvas = document.getElementById('nebula-canvas');
