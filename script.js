@@ -30,13 +30,11 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cpuCores = navigator.hardwareConcurrency || 4;
 
-  // Adaptive particle counts: high portrait clarity without sacrificing 60fps
   const PORTRAIT_GALAXY_COUNT = prefersReducedMotion ? 9000 : (cpuCores <= 4 ? 14500 : 20000);
   const DUST_COUNT = prefersReducedMotion ? 900 : 2400;
   const TOTAL_GL_PARTICLES = PORTRAIT_GALAXY_COUNT + DUST_COUNT;
   const BG_STAR_COUNT = 340;
 
-  // Cycle timing (seconds)
   const INTRO_DURATION = 3.2;  // Stage A: Deep Space -> Galactic Core emergence
   const LOOP_DURATION = 30.0;  // Seamless infinite cycle (Stages B -> C -> D -> E -> F)
 
@@ -75,7 +73,6 @@
   let imageReady = false;
   let prevCycleStage = -1;
 
-  // Touch parallax & subtle swirl
   let parallaxX = 0;
   let parallaxY = 0;
   let targetParallaxX = 0;
@@ -173,7 +170,6 @@
       if (!this.ctx) return;
       const now = this.ctx.currentTime;
 
-      // Emotional celestial chord progression: Dm9 -> Bbmaj7 -> Fmaj9 -> Csus2
       const chords = [
         [73.42, 146.83, 220.00, 261.63, 329.63],
         [58.27, 116.54, 174.61, 220.00, 293.66],
@@ -218,7 +214,6 @@
         });
       }, 6500);
 
-      // Subtle emotional felt-piano notes
       const scale = [293.66, 329.63, 349.23, 440.00, 523.25, 587.33, 659.25];
       this.pianoTimer = setInterval(() => {
         if (!this.ctx || !this.musicEnabled || this.muted || document.hidden) return;
@@ -273,7 +268,6 @@
       this.padFilter.frequency.setTargetAtTime(targetCutoff, this.ctx.currentTime, 0.35);
     }
 
-    /* --- Synchronized Cinematic Sound Effects --- */
     playWhoosh(startFreq, endFreq, dur, peak) {
       if (!this.ctx || !this.sfxEnabled || this.muted) return;
       const t = this.ctx.currentTime;
@@ -306,25 +300,25 @@
     playStageSFX(stageIndex) {
       if (!this.ctx || !this.sfxEnabled || this.muted) return;
       switch (stageIndex) {
-        case 0: // Galaxy Formation whoosh
+        case 0:
           this.playWhoosh(140, 620, 2.2, 0.14);
           break;
-        case 1: // Portrait Formation gravitational convergence
+        case 1:
           this.playWhoosh(520, 180, 2.4, 0.12);
           [440, 523.25, 659.25].forEach((f, idx) => {
             setTimeout(() => this.playSparkle(f, 0.06), idx * 240);
           });
           break;
-        case 2: // Portrait Reveal impact chord
+        case 2:
           [293.66, 440, 587.33, 880].forEach((f, idx) => {
             setTimeout(() => this.playSparkle(f, 0.075), idx * 95);
           });
           break;
-        case 3: // Cosmic Explosion sub + stardust scatter
+        case 3:
           this.playExplosionSub();
           this.playWhoosh(220, 1200, 1.8, 0.16);
           break;
-        case 4: // Galaxy Reform swirl
+        case 4:
           this.playWhoosh(800, 260, 2.0, 0.10);
           break;
       }
@@ -405,11 +399,10 @@
 
     const cx = vw * 0.5 + parallaxX * 18;
     const cy = vh * 0.48 + parallaxY * 18;
-    const intro = smoothstep(0.0, 2.5, timeSec);
+    const intro = smoothstep(0.0, 2.0, timeSec);
     const galaxyGlow = (1 - smoothstep(7.0, 13.0, cycleT)) + smoothstep(23.0, 29.0, cycleT);
     const explodeGlow = smoothstep(19.0, 20.6, cycleT) * (1 - smoothstep(22.0, 25.0, cycleT));
 
-    // Soft Nebula Atmosphere
     const g1 = nebulaCtx.createRadialGradient(
       cx - vw * 0.14, cy - vh * 0.10, 0,
       cx - vw * 0.14, cy - vh * 0.10, Math.max(vw, vh) * 0.56
@@ -430,9 +423,8 @@
     nebulaCtx.fillStyle = g2;
     nebulaCtx.fillRect(0, 0, vw, vh);
 
-    // Subtle Galactic Core Glow & Anamorphic Lens Flare (only during Galaxy & Explosion)
     const flareStrength = clamp((galaxyGlow * 0.55 + explodeGlow * 0.9) * intro, 0, 1);
-    if (flareStrength > 0.02) {
+    if (started && flareStrength > 0.02) {
       const coreG = nebulaCtx.createRadialGradient(cx, cy, 0, cx, cy, vw * 0.28);
       coreG.addColorStop(0, `rgba(255, 244, 224, ${(0.16 * flareStrength).toFixed(3)})`);
       coreG.addColorStop(0.35, `rgba(167, 139, 250, ${(0.10 * flareStrength).toFixed(3)})`);
@@ -448,7 +440,6 @@
       nebulaCtx.fillRect(cx - vw * 0.38, cy - 1.5, vw * 0.76, 3);
     }
 
-    // Distant Twinkling Stars with Parallax
     for (let i = 0; i < bgStars.length; i++) {
       const s = bgStars[i];
       const sx = ((s.x + parallaxX * 0.03 * s.depth + 1) % 1) * vw;
@@ -462,7 +453,7 @@
   }
 
   /* ============================================================================
-     WEBGL ENGINE (Seamless Premultiplied Blend: Radiant Galaxy + Crisp Portrait)
+     WEBGL ENGINE
      ============================================================================ */
   function initWebGL() {
     gl = glCanvas.getContext('webgl', {
@@ -511,12 +502,10 @@
         float d = length(uv) * 2.0;
         if (d > 1.0) discard;
 
-        // Crisp core in portrait mode; soft radiant bloom in cosmic galaxy mode
         float edgeCurve = mix(2.2, 0.9, vSharp * uPortraitMix);
         float mask = pow(1.0 - d, edgeCurve);
         float coreBoost = mix(1.0, 1.12, smoothstep(0.45, 0.0, d));
 
-        // Premultiplied alpha smoothly bridges additive cosmic glow -> crisp portrait tones
         float outAlpha = mask * vAlpha * mix(0.18, 0.92, uPortraitMix);
         vec3 outRgb = vColor * mask * vAlpha * coreBoost;
         gl_FragColor = vec4(outRgb, outAlpha);
@@ -572,7 +561,7 @@
   }
 
   /* ============================================================================
-     HIGH-RESOLUTION PORTRAIT SAMPLING (Face-Focused Precision + Natural Colors)
+     HIGH-RESOLUTION PORTRAIT SAMPLING
      ============================================================================ */
   function samplePortrait(img, targetCount) {
     const sampleW = 300;
@@ -582,7 +571,6 @@
     offscreen.height = sampleH;
     const octx = offscreen.getContext('2d', { willReadFrequently: true });
 
-    // Frame portrait cleanly so face & shoulders sit balanced in center
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const boxRatio = sampleW / sampleH;
     let drawW, drawH, offsetX, offsetY;
@@ -603,7 +591,6 @@
     const faceSamples = [];
     const bodySamples = [];
 
-    // Face focal center in normalized coordinates
     const faceCx = -0.10;
     const faceCy = -0.12;
 
@@ -624,29 +611,23 @@
         const nx = (x / sampleW) * 2 - 1;
         const ny = (y / sampleH) * 2 - 1;
 
-        // Soft elliptical silhouette mask keeps face, hair, and outfit while dissolving background clutter
         const dxMask = (nx - (-0.06)) / 0.80;
         const dyMask = (ny - 0.04) / 0.90;
         const subjectMask = 1 - smoothstep(0.68, 1.04, Math.sqrt(dxMask * dxMask + dyMask * dyMask));
         if (subjectMask < 0.06) continue;
 
-        // Distance from inner face region (eyes, nose ring, lips, cheek)
         const fdx = (nx - faceCx) / 0.44;
         const fdy = (ny - faceCy) / 0.40;
         const faceDist = Math.sqrt(fdx * fdx + fdy * fdy);
         const isFaceZone = faceDist < 1.0;
 
-        // Natural preserved colors (gently lifted only in deep shadows so dark eyes/hair stay readable)
         const shadowLift = lum < 0.18 ? 0.05 : 0.0;
         const pr = clamp(r / 255 * 1.03 + shadowLift, 0.02, 0.98);
         const pg = clamp(g / 255 * 1.02 + shadowLift, 0.02, 0.98);
         const pb = clamp(b / 255 * 1.04 + shadowLift, 0.03, 0.99);
-
-        // Shift portrait slightly right so her face centers nicely on mobile screen
         const centeredX = clamp(nx + 0.08, -1, 1);
 
         if (isFaceZone) {
-          // Dense structured sampling for crystal-clear eyes, nose, lips & skin tone
           if ((x + y) % 2 === 0 || edge > 0.06 || faceDist < 0.65) {
             faceSamples.push({
               tx: centeredX,
@@ -659,7 +640,6 @@
             });
           }
         } else if (x % 2 === 0 && y % 2 === 0) {
-          // Medium sampling for hair & clothing
           if (subjectMask > 0.25 || edge > 0.05) {
             bodySamples.push({
               tx: centeredX,
@@ -675,15 +655,12 @@
       }
     }
 
-    // Allocate ~64% of portrait particles directly to the high-resolution face region!
     const haloCount = Math.floor(targetCount * 0.08);
     const portraitBudget = targetCount - haloCount;
     const faceBudget = Math.min(faceSamples.length, Math.floor(portraitBudget * 0.64));
     const bodyBudget = portraitBudget - faceBudget;
 
     const picked = [];
-
-    // Deterministic stride selection preserves uniform crisp facial coverage without clumping
     for (let i = 0; i < faceBudget; i++) {
       const idx = Math.floor((i / faceBudget) * faceSamples.length);
       picked.push(faceSamples[idx]);
@@ -724,7 +701,6 @@
     alphaArray = new Float32Array(TOTAL_GL_PARTICLES);
     sharpArray = new Float32Array(TOTAL_GL_PARTICLES);
 
-    // 1. Main Galaxy <-> Portrait Particles
     const numArms = 4;
     for (let i = 0; i < PORTRAIT_GALAXY_COUNT; i++) {
       const t = targets[i];
@@ -734,13 +710,12 @@
       if (isCore) {
         orbitRadius = Math.pow(Math.random(), 1.6) * 0.18;
         orbitAngle = Math.random() * Math.PI * 2;
-        colorIdx = Math.random() < 0.65 ? 0 : 1; // Core white + golden stars
+        colorIdx = Math.random() < 0.65 ? 0 : 1;
       } else {
         const arm = i % numArms;
         const isMajorArm = arm % 2 === 0;
         const u = Math.random();
         orbitRadius = 0.08 + Math.pow(u, 0.78) * 0.86;
-        // Logarithmic spiral equation: tighter arms near core, graceful sweep outward
         const spiralTwist = 2.65 * Math.log(1 + orbitRadius * 4.5);
         const tightness = isMajorArm ? 0.16 : 0.24;
         armScatter = (Math.random() + Math.random() - 1.0) * tightness * (0.45 + orbitRadius * 0.75);
@@ -775,7 +750,6 @@
       };
     }
 
-    // 2. Separate Cosmic Dust System (always drifting along space & spiral lanes)
     for (let j = 0; j < DUST_COUNT; j++) {
       const idx = PORTRAIT_GALAXY_COUNT + j;
       const r = 0.06 + Math.random() * 0.98;
@@ -817,12 +791,6 @@
     const introFade = smoothstep(0.15, INTRO_DURATION, elapsed);
     const cycleT = elapsed < INTRO_DURATION ? 0 : (elapsed - INTRO_DURATION) % LOOP_DURATION;
 
-    // Stage SFX triggers:
-    // 0: Galaxy Formation (0..6.5)
-    // 1: Portrait Formation (6.5..12.5)
-    // 2: Portrait Reveal (12.5..19.5)
-    // 3: Cosmic Explosion (19.5..23.8)
-    // 4: Galaxy Reform (23.8..30.0)
     let stageIdx = 0;
     if (cycleT >= 23.8) stageIdx = 4;
     else if (cycleT >= 19.5) stageIdx = 3;
@@ -872,7 +840,6 @@
           targetX += Math.cos(ha) * 0.04;
           targetY += Math.sin(ha) * 0.04;
         } else if (attractMix > 0.85) {
-          // Delicate living shimmer that never blurs facial edges
           const drift = p.isFace ? 0.0009 : 0.0020;
           targetX += Math.sin(elapsed * 1.3 + p.phase) * drift;
           targetY += Math.cos(elapsed * 1.1 + p.phase) * drift;
@@ -1010,7 +977,7 @@
      ============================================================================ */
   function animate(ts) {
     requestAnimationFrame(animate);
-    if (!started || !imageReady || !isActive || isContextLost) {
+    if (!isActive || isContextLost) {
       lastTimestamp = ts;
       return;
     }
@@ -1022,6 +989,11 @@
 
     parallaxX = lerp(parallaxX, targetParallaxX, Math.min(1, dt * 3));
     parallaxY = lerp(parallaxY, targetParallaxY, Math.min(1, dt * 3));
+
+    if (!started || !imageReady) {
+      renderBackground(elapsed, 0);
+      return;
+    }
 
     const { cycleT, portraitMix } = updateSimulation(dt);
     renderBackground(elapsed, cycleT);
@@ -1045,14 +1017,28 @@
   /* ============================================================================
      UI & INTERACTION EVENTS
      ============================================================================ */
-  enterBtn.addEventListener('click', () => {
+  let enterHandled = false;
+  function handleEnterExperience(e) {
+    if (e) e.preventDefault();
+    if (enterHandled) return;
+    enterHandled = true;
+
     started = true;
-    audio.initAndStart();
-    audio.playSparkle(587.33, 0.08);
+    elapsed = 0;
+    lastTimestamp = performance.now();
     enterOverlay.classList.add('fade-out');
     audioHud.classList.remove('hidden');
-    lastTimestamp = performance.now();
-  });
+
+    try {
+      audio.initAndStart();
+      audio.playSparkle(587.33, 0.08);
+    } catch (err) {
+      console.warn('Audio init skipped:', err);
+    }
+  }
+
+  enterBtn.addEventListener('click', handleEnterExperience);
+  enterBtn.addEventListener('touchend', handleEnterExperience, { passive: false });
 
   btnMusic.addEventListener('click', () => {
     audio.musicEnabled = !audio.musicEnabled;
@@ -1078,6 +1064,7 @@
     if (audio.volume > 0 && audio.muted) {
       audio.muted = false;
       btnMute.textContent = 'Mute';
+      btnVolToggle.textContent = '🔊';
     }
     audio.updateGains();
   });
@@ -1135,9 +1122,6 @@
     img.onload = () => {
       buildSystems(img);
       imageReady = true;
-      // Render subtle starfield behind the Enter screen immediately
-      renderBackground(1.2, 0);
-      requestAnimationFrame(animate);
     };
     img.onerror = () => loadPortraitImage(index + 1);
     img.src = IMAGE_CANDIDATES[index];
@@ -1155,6 +1139,7 @@
       return;
     }
 
+    requestAnimationFrame(animate);
     loadPortraitImage(0);
   }
 
