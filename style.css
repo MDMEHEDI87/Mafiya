@@ -10,6 +10,8 @@ body {
   width: 100%;
   height: 100%;
   background-color: #030308;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: none;
@@ -22,17 +24,12 @@ body {
   inset: 0;
   width: 100%;
   height: 100dvh;
-  background: radial-gradient(
-    circle at 50% 45%,
-    #0b0718 0%,
-    #05040d 55%,
-    #020206 100%
-  );
+  background: radial-gradient(circle at 50% 44%, #0b0718 0%, #05040d 55%, #020206 100%);
   overflow: hidden;
 }
 
 #nebula-canvas,
-#particle-canvas {
+#gl-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -40,19 +37,188 @@ body {
   display: block;
 }
 
-#nebula-canvas {
-  z-index: 1;
+#nebula-canvas { z-index: 1; pointer-events: none; }
+#gl-canvas { z-index: 2; }
+
+/* Enter Experience Overlay */
+.enter-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 48%, rgba(16, 10, 34, 0.72), rgba(3, 3, 8, 0.88));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+.enter-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
-#particle-canvas {
-  z-index: 2;
+.enter-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
 }
 
+.enter-orb {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #67e8f9 30%, #8b5cf6 65%, transparent 75%);
+  box-shadow: 0 0 42px rgba(103, 232, 249, 0.55), 0 0 80px rgba(139, 92, 246, 0.4);
+  animation: orbPulse 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes orbPulse {
+  0% { transform: scale(0.92); opacity: 0.82; }
+  100% { transform: scale(1.08); opacity: 1; }
+}
+
+.enter-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.65);
+}
+
+.enter-btn {
+  min-height: 50px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(103, 232, 249, 0.55);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.28));
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.enter-btn:active {
+  transform: scale(0.96);
+}
+
+/* Minimal Mobile Audio HUD */
+.audio-hud {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.5s ease;
+}
+
+.audio-hud.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud-chip {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(10, 8, 22, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(248, 250, 252, 0.58);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.hud-chip .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.hud-chip.active {
+  border-color: rgba(103, 232, 249, 0.5);
+  color: #f8fafc;
+}
+
+.hud-chip.active .dot {
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+}
+
+.hud-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(10, 8, 22, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vol-popover {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(12, 10, 26, 0.88);
+  border: 1px solid rgba(139, 92, 246, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vol-popover.hidden {
+  display: none;
+}
+
+#vol-slider {
+  width: 110px;
+  accent-color: #22d3ee;
+}
+
+.mute-mini-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  background: rgba(236, 72, 153, 0.16);
+  color: #fbcfe8;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Error Overlay */
 .error-overlay {
   position: absolute;
   inset: 0;
-  z-index: 10;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,19 +226,15 @@ body {
   background: rgba(3, 3, 8, 0.92);
 }
 
-.error-overlay.hidden {
-  display: none;
-}
+.error-overlay.hidden { display: none; }
 
 .error-card {
   max-width: 320px;
   padding: 22px 20px;
   border-radius: 18px;
   text-align: center;
-  background: rgba(16, 12, 28, 0.88);
-  border: 1px solid rgba(139, 92, 246, 0.35);
-  color: #f8fafc;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: rgba(16, 12, 28, 0.9);
+  border: 1px solid rgba(139, 92, 246, 0.4);
 }
 
 .error-title {
