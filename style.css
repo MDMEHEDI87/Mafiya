@@ -14,7 +14,6 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -37,8 +36,15 @@ body {
   display: block;
 }
 
-#nebula-canvas { z-index: 1; pointer-events: none; }
-#gl-canvas { z-index: 2; }
+#nebula-canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+
+#gl-canvas {
+  z-index: 2;
+  touch-action: none;
+}
 
 /* Enter Experience Overlay */
 .enter-overlay {
@@ -49,7 +55,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 48%, rgba(16, 10, 34, 0.72), rgba(3, 3, 8, 0.88));
+  background: radial-gradient(circle at 50% 48%, rgba(16, 10, 34, 0.65), rgba(3, 3, 8, 0.82));
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   transition: opacity 0.85s ease, visibility 0.85s ease;
@@ -87,7 +93,7 @@ body {
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(248, 250, 252, 0.65);
+  color: rgba(248, 250, 252, 0.68);
 }
 
 .enter-btn {
@@ -95,15 +101,16 @@ body {
   padding: 14px 30px;
   border-radius: 999px;
   border: 1px solid rgba(103, 232, 249, 0.55);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.28));
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(139, 92, 246, 0.30));
   color: #f8fafc;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 2.2px;
   cursor: pointer;
+  touch-action: manipulation;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition: transform 0.2s ease, box-shadow 0.25s ease;
 }
 
@@ -144,6 +151,7 @@ body {
   align-items: center;
   gap: 6px;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .hud-chip .dot {
@@ -174,6 +182,7 @@ body {
   color: #f8fafc;
   font-size: 14px;
   cursor: pointer;
+  touch-action: manipulation;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -212,6 +221,7 @@ body {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 /* Error Overlay */
@@ -226,7 +236,9 @@ body {
   background: rgba(3, 3, 8, 0.92);
 }
 
-.error-overlay.hidden { display: none; }
+.error-overlay.hidden {
+  display: none;
+}
 
 .error-card {
   max-width: 320px;
