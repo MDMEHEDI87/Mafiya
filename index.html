@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#030308" />
+  <title>Cosmic Galaxy Particle Portrait</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="cosmic-stage" aria-label="Cosmic Galaxy Particle Portrait">
+    <canvas id="nebula-canvas" aria-hidden="true"></canvas>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Shown only if assets/girl-photo.jpg fails to load -->
+    <div id="error-overlay" class="error-overlay hidden" role="alert">
+      <div class="error-card">
+        <p class="error-title">Portrait Image Not Found</p>
+        <p class="error-message">
+          Place the portrait photograph at <code>assets/girl-photo.jpg</code> and reload.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
