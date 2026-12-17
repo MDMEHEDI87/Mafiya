@@ -7,20 +7,59 @@
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
   <meta name="theme-color" content="#030308" />
-  <title>Cosmic Galaxy Particle Portrait</title>
+  <title>Cosmic Galaxy 2.0 — Particle Portrait</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <main id="cosmic-stage" aria-label="Cosmic Galaxy Particle Portrait">
     <canvas id="nebula-canvas" aria-hidden="true"></canvas>
-    <canvas id="particle-canvas"></canvas>
+    <canvas id="gl-canvas"></canvas>
 
-    <!-- Shown only if assets/girl-photo.jpg fails to load -->
+    <!-- Initial Mobile Audio Unlock Splash -->
+    <div id="enter-overlay" class="enter-overlay">
+      <div class="enter-content">
+        <div class="enter-orb" aria-hidden="true"></div>
+        <p class="enter-eyebrow">Cosmic Particle Experience</p>
+        <button id="enter-btn" class="enter-btn" type="button">
+          ENTER EXPERIENCE
+        </button>
+      </div>
+    </div>
+
+    <!-- Minimal Floating Audio Controls -->
+    <div id="audio-hud" class="audio-hud hidden" aria-label="Audio controls">
+      <button id="btn-music" class="hud-chip active" type="button" aria-pressed="true" title="Toggle Music">
+        <span class="dot"></span>
+        <span>Music</span>
+      </button>
+      <button id="btn-sfx" class="hud-chip active" type="button" aria-pressed="true" title="Toggle Sound Effects">
+        <span class="dot"></span>
+        <span>SFX</span>
+      </button>
+      <button id="btn-vol-toggle" class="hud-icon-btn" type="button" aria-label="Volume settings">
+        🔊
+      </button>
+      <div id="vol-popover" class="vol-popover hidden">
+        <input
+          id="vol-slider"
+          type="range"
+          min="0"
+          max="1"
+          step="0.02"
+          value="0.75"
+          aria-label="Master volume"
+        />
+        <button id="btn-mute" class="mute-mini-btn" type="button">Mute</button>
+      </div>
+    </div>
+
+    <!-- Fallback if image fails to load -->
     <div id="error-overlay" class="error-overlay hidden" role="alert">
       <div class="error-card">
         <p class="error-title">Portrait Image Not Found</p>
         <p class="error-message">
-          Place the portrait photograph at <code>assets/girl-photo.jpg</code> and reload.
+          Place your portrait image as <code>girl-photo.JPEG</code> or
+          <code>assets/girl-photo.jpg</code> and reload.
         </p>
       </div>
     </div>
